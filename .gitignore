@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+dataset
+dmsp_ssj_cdf/
+omni_cdf/
+checkpoints/
+*.cdf
+*.npz
+*.pt
+*.part
+.pytest_cache/
