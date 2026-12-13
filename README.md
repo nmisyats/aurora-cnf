@@ -1,23 +1,33 @@
-# Conditional normalizing flow prior for auroral electron spectra
+# A Conditional Normalizing Flow Prior for Auroral Electron Energy Spectra
 
-This repository trains a conditional normalizing flow over 19-channel DMSP SSJ electron
-energy spectra, conditioned on magnetic latitude, magnetic local time and the planetary Kp
-index. The scripts download and build the dataset, and the notebooks train the flow and run evaluations.
+[![arXiv](https://img.shields.io/badge/arXiv-2611.40211-b31b1b.svg)](https://arxiv.org/abs/2611.40211)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Install
+**9th Workshop on Machine Learning and the Physical Sciences (ML4PS 2026)**
+
+This repository contains the official implementation of our conditional normalizing
+flow prior for auroral electron energy spectra. The model learns a distribution over
+19-channel DMSP SSJ measurements, conditioned on magnetic latitude, magnetic local
+time and the planetary Kp index.
+
+The scripts and notebooks reproduce the dataset, training procedure and evaluations
+presented in the paper.
+
+## Installation
 
 The code was tested with Python 3.10.12.
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/pip install ipykernel pytest   # to run the notebooks and the tests
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install ipykernel pytest
 ```
 
 `requirements.txt` installs the CUDA 12.6 build of PyTorch. For an installation on CPU
 only, replace its index URL with `https://download.pytorch.org/whl/cpu`.
 
-## Reproduce the dataset
+## Dataset preparation
 
 The commands below run from this directory in the given order, since
 `build_ssj_dataset.py` needs the CDF files and the notebooks need the Kp files under
@@ -55,7 +65,7 @@ satellite-years. The plan therefore holds 240 satellite-days, namely 120 for F16
 each for F17 and F18. After the selection of the auroral oval (`60 < |cgm_lat| < 80`, in
 either hemisphere), the dataset holds 5,229,127 training records and 580,530 test records.
 
-## Test
+## Tests
 
 ```bash
 pytest test
@@ -66,7 +76,7 @@ learns from a conditional Gaussian, the tensors against the records of the datas
 the data loaders. The tests which read the dataset are skipped when `dataset/` has not
 been built. The whole suite takes about 1.5 minutes on CPU.
 
-## Run
+## Reproducing the paper results
 
 The notebooks run in the following order:
 
@@ -86,7 +96,7 @@ days, context, seed, learning rate, number of epochs and jitter match, and if it
 its last epoch. Deleting a file under `checkpoints/` makes the corresponding run train
 again.
 
-## Files
+## Repository structure
 
 | file | role |
 |---|---|
@@ -110,3 +120,17 @@ database of precipitating auroral electrons and ions, *J. Geophys. Res. Space
 Physics*, 122, 9056-9067, https://doi.org/10.1002/2016JA023339
 
 Kp is republished by OMNI from GFZ, https://doi.org/10.5880/Kp.0001
+
+## Citation
+
+If you find this work useful in your research, please cite:
+
+```bibtex
+@inproceedings{misyats2026conditional,
+  title     = {A Conditional Normalizing Flow Prior for Auroral Electron Energy Spectra},
+  author    = {Misyats, Nazar and Fukizawa, Mizuki and Tanaka, Yoshimasa and Ikehata, Satoshi},
+  booktitle = {9th Workshop on Machine Learning and the Physical Sciences (ML4PS)},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2611.40211}
+}
+```
